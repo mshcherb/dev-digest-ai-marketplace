@@ -34,3 +34,14 @@ run --case run-plan-no-test-command --allow-tools Bash Write Edit
   on user namespaces can stop it; every shell command then fails with an `apply-seccomp` error and the case fails.
 - All graders are deterministic; no judge model is called.
 - Results go to `results/`, which git ignores.
+
+## Known limitation in 1.0.0
+
+Four of the five cases run on the maintainer's machine (Ubuntu). `run-plan-no-test-command` does **not** pass there:
+AppArmor blocks the user namespaces that the Bash sandbox of `claude plugin eval` needs, so every shell command fails
+before the skill can do its work (score 0.60). The case was not weakened and is not counted as green.
+
+The same scenario was checked once in another way: `claude -p` with the four plugins loaded through `--plugin-dir`,
+outside the eval sandbox. The run stopped with "no test command", said how to give one and started no agent. The
+graders for the answer, the script output, the agents and the file tools passed when applied by hand. This is not a
+`claude plugin eval` result. To get one, run the case on a machine where `bwrap` works.

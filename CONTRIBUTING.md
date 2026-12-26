@@ -25,7 +25,17 @@ node scripts/check-repo.mjs
 node --test "scripts/*.test.mjs" "plugins/**/*.test.mjs"
 ```
 
-CI runs the same checks.
+CI runs the same checks, and also builds the catalog site. Build it if you change `site/`, `scripts/build-index.mjs`, a README, a changelog or a component of a plugin:
+
+```bash
+npm run build:index
+cd site
+npm ci
+npm test
+npm run build   # fails if the index is missing
+```
+
+The generated files are not committed. Details are in the [site specification](docs/SITE-SPEC.md#build-and-deploy).
 
 Load all four plugins from your working copy, without installing them:
 

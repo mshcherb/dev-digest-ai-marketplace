@@ -13,6 +13,7 @@ Spec-driven development: specify, plan, implement and verify a feature, with one
 | Skill | `sdd-engineering:run-plan` | Runs a committed plan: baseline, implementation, reviews, fix rounds, verification. User-only |
 | Skill | `sdd-engineering:workflow-retro` | Reports tokens, time and cost of a finished run, with actions. User-only |
 | Skill | `sdd-engineering:engineering-insights` | Reads and records lessons in `insights.md` during tasks that change code |
+| Reference | `references/stack-skills.md` | Which `engineering-paved-path` skill fits which stack. Read on demand by the planner and the implementer |
 
 User-only skills start only when you type their slash command. Claude can load `engineering-insights` by itself.
 
