@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "dev-digest-ai-marketplace",
+  "description": "Claude Code plugins for spec-driven development, architecture review, research and TypeScript engineering skills.",
+  "owner": {
+    "name": "mshcherb",
+    "url": "https://github.com/mshcherb"
+  },
+  "plugins": [
+    {
+      "name": "engineering-paved-path",
+      "source": "./plugins/engineering-paved-path"
+    },
+    {
+      "name": "research-tools",
+      "source": "./plugins/research-tools"
+    },
+    {
+      "name": "architecture-review",
+      "source": "./plugins/architecture-review"
+    },
+    {
+      "name": "sdd-engineering",
+      "source": "./plugins/sdd-engineering"
+    }
+  ]
+}

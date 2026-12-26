@@ -1,0 +1,23 @@
+{
+  "name": "architecture-review",
+  "version": "1.0.0",
+  "description": "Read-only architecture review against the project's own architecture documents.",
+  "author": {
+    "name": "mshcherb",
+    "url": "https://github.com/mshcherb"
+  },
+  "homepage": "https://github.com/mshcherb/dev-digest-ai-marketplace/tree/main/plugins/architecture-review",
+  "repository": "https://github.com/mshcherb/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "architecture",
+    "code-review"
+  ],
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    }
+  ]
+}

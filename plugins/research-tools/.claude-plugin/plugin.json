@@ -1,0 +1,17 @@
+{
+  "name": "research-tools",
+  "version": "1.0.0",
+  "description": "Read-only research agent for repository search and external documentation.",
+  "author": {
+    "name": "mshcherb",
+    "url": "https://github.com/mshcherb"
+  },
+  "homepage": "https://github.com/mshcherb/dev-digest-ai-marketplace/tree/main/plugins/research-tools",
+  "repository": "https://github.com/mshcherb/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "research",
+    "documentation"
+  ]
+}

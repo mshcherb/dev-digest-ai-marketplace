@@ -1,0 +1,20 @@
+{
+  "name": "engineering-paved-path",
+  "version": "1.0.0",
+  "description": "Technical skills for TypeScript web projects: React, Next.js, Fastify, Drizzle, PostgreSQL, Zod, architecture and security.",
+  "author": {
+    "name": "mshcherb",
+    "url": "https://github.com/mshcherb"
+  },
+  "homepage": "https://github.com/mshcherb/dev-digest-ai-marketplace/tree/main/plugins/engineering-paved-path",
+  "repository": "https://github.com/mshcherb/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "typescript",
+    "react",
+    "nextjs",
+    "fastify",
+    "postgresql"
+  ]
+}
