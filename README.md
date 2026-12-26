@@ -2,7 +2,9 @@
 
 A Claude Code plugin marketplace: a spec-driven development workflow and the plugins it depends on.
 
-**Status:** 1.0.0 is not tagged yet. There is no released version: an install gets the current content of `main`, which can still change under the same version number.
+**Catalog:** <https://mshcherb.github.io/dev-digest-ai-marketplace/>
+
+**Status:** 1.0.0. Each plugin has its own release tag, `<plugin>--v<version>`.
 
 ## Plugins
 
@@ -31,6 +33,8 @@ Read [what a plugin can do on your machine](docs/SECURITY.md#what-a-plugin-can-d
 - [Contributing](CONTRIBUTING.md): local checks and the PR checklist
 - [Plugin guidelines](docs/PLUGIN-GUIDELINES.md): rules for plugin authors
 - [Releases](docs/RELEASES.md): versions, tags, updates, rollback
+- [Cost baseline](docs/COST-BASELINE.md): what a spec and a plan cost, before and after one optimization
+- [Catalog site](docs/SITE-SPEC.md): routes, index files, build
 - [Security](docs/SECURITY.md): reporting and unsafe releases
 - [Third-party content](docs/THIRD-PARTY.md): sources and licences
 
@@ -40,8 +44,10 @@ Read [what a plugin can do on your machine](docs/SECURITY.md#what-a-plugin-can-d
 .claude-plugin/marketplace.json   catalog: plugin names and sources
 plugins/<plugin>/                 one folder per plugin
 docs/                             rules and processes
+site/                             catalog site, published on GitHub Pages
+scripts/build-index.mjs           builds the site index from the plugins
 scripts/check-repo.mjs            repository checks, also run in CI
-.github/workflows/validate.yml    CI
+.github/workflows/                CI (validate.yml) and site deploy (pages.yml)
 ```
 
 ## Licence
