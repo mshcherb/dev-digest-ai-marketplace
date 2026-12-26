@@ -35,6 +35,10 @@ run --case run-plan-no-test-command --allow-tools Bash Write Edit
 - `run-plan-no-test-command` needs a working OS sandbox (`bwrap` and `socat`). On Ubuntu the AppArmor restriction
   on user namespaces can stop it; every shell command then fails with an `apply-seccomp` error and the case fails.
 - All graders are deterministic; no judge model is called.
+- `spec-error-criterion` of `spec-and-plan` changed in 1.1.0. The old pattern wanted the full error text inside an `IF`
+  criterion and failed correct specs that state the text once and refer to it ("the message of AC-11"). The new one
+  wants the exact text in the acceptance criteria section and an `IF … THEN` criterion that gives this message with
+  exit code 2. Pass rates measured before the change, also in the cost baseline, use the old pattern.
 - Results go to `results/`, which git ignores.
 
 ## Known limitation in 1.0.0 and 1.1.0

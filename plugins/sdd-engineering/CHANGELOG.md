@@ -15,6 +15,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ### Fixed
 
 - `spec-creator` no longer writes the text of the clarification marker to say that none is left. `run-plan` counted that sentence as an open marker and stopped.
+- Eval `spec-and-plan`: the grader `spec-error-criterion` accepts a criterion that refers to the error text stated in another criterion, and now also wants exit code 2.
 
 ## 1.0.0 - 2026-12-26
 
