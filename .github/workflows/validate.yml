@@ -40,3 +40,30 @@ jobs:
       # passes while plugins/ has no tests.
       - name: Unit tests
         run: node --test "scripts/*.test.mjs" "plugins/**/*.test.mjs"
+
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Build index
+        run: npm run build:index
+
+      - name: Install
+        working-directory: site
+        run: npm ci
+
+      - name: Test
+        working-directory: site
+        run: npm test
+
+      - name: Build
+        working-directory: site
+        run: npm run build
