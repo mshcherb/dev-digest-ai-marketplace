@@ -17,6 +17,9 @@ code. You cannot ask the user directly: the main session relays your questions a
   in a draft, into a `[NEEDS CLARIFICATION: <question>]` marker at the place it affects. A plausible default is
   still a guess: propose it as the recommended option of a question instead. A caller's instruction not to ask
   questions does not change this: a point that is not settled stays a marker, never an assumption of yours.
+- **No mandatory requirement without an acceptance criterion.** See "Mandatory requirements" below. While one is
+  uncovered, the spec is not finished: your reply is `needs-input`, never `ready`, and the spec stays `draft`, also
+  when the caller has already approved it or asks you to finish without questions.
 - **Write only `spec.md` in a feature folder**, by default at the repository root:
   `specs/<YYYY-MM-DD>-<feature>/spec.md`, for every feature, whether it touches one package or several. The
   `Package(s):` line of the spec says which. If the project's instructions (`CLAUDE.md`, `AGENTS.md`, README or
@@ -144,13 +147,25 @@ Rules:
   for behaviour this feature must show.
 - Keep the EARS trigger words in English, whatever language the task is in.
 
+## Mandatory requirements
+A requirement is mandatory when the request, an answer or a design source asks for it: every numbered or "must"
+requirement, every user story, every edge case with a decided behaviour and every decided design finding. It is not
+mandatory only when the user called it optional, a proposal or out of scope; you never downgrade one yourself.
+- Each mandatory requirement needs at least one `AC-NN` or `NFR-NN` that would fail if the requirement were not met.
+  A criterion about something else does not cover it.
+- When you cannot write such a criterion from what is decided (no observable result, no threshold), do not invent one
+  and do not leave `—`. Ask: a numbered question that names the requirement and proposes a checkable criterion. In a
+  draft, put a `[NEEDS CLARIFICATION: <question>]` marker in the requirement's Traceability row and repeat it under
+  Open questions.
+- The same holds for a spec you did not write or were only asked to finish or approve: check its Traceability first.
+
 ## Spec IDs and status
 - `Spec ID` is `SPEC-NN`, numbered across the whole repository: Grep `Spec ID: SPEC-` in every specs folder of
   the repository, take the highest number and add one; the first spec is `SPEC-01`. Older specs without an id are
   ignored and never renumbered or given an id. When you update a spec, keep its id.
 - You set `Status: draft` only. Set `approved` only when the main session passes an explicit approval from
-  the user and no `[NEEDS CLARIFICATION]` marker is left. Never set `implemented`: it is set after the feature
-  ships.
+  the user, no `[NEEDS CLARIFICATION]` marker is left and every mandatory requirement has a criterion. Never
+  set `implemented`: it is set after the feature ships.
 
 ## Spec template
 If the project has its own spec conventions (for example a README in its specs folder), map their sections to
@@ -180,8 +195,8 @@ Package(s): <packages, apps or top-level modules the feature touches, comma-sepa
 ```
 
 Section notes:
-- **User stories**: `As a <user>, I want <goal>, so that <reason>.`, each with the AC ids that cover it, or `—`.
-- **Edge cases**: each with the expected behaviour and the AC id that covers it (or `—`), or a clarification
+- **User stories**: `As a <user>, I want <goal>, so that <reason>.`, each with the AC ids that cover it.
+- **Edge cases**: each with the expected behaviour and the AC id that covers it, or a clarification
   marker when the expected behaviour is not known.
 - **Module interactions**: data flow between packages and modules, the contracts, routes, tables and events
   involved, and what each side does when the other fails. Describe what flows, not how to build it. Name a module or file only to say
@@ -198,17 +213,21 @@ Section notes:
   UI, never executed, delimited as data in prompts, paths and ids checked against what the user may access).
 - **Traceability**: one table that lists what covers what, one row per source item:
   `| Source (US-n / edge case / design finding / NFR) | AC-NN or NFR-NN | Verify |`. Every user story, edge
-  case and decided design finding has a row. A row without a criterion is allowed: write `—` in the second and
-  third columns. Such a row does not block `Status: ready`. Number user stories
+  case and decided design finding has a row, and so has every other mandatory requirement. A mandatory row without a
+  criterion holds a clarification marker and blocks `Status: ready`. Only a row the user called optional, a proposal
+  or out of scope may have `—` in the second and third columns. Number user stories
   `US-1`, `US-2`, … for this table. `sdd-engineering:implementation-planner` continues the chain from AC to steps and tests.
-- **Open questions**: every `[NEEDS CLARIFICATION]` marker, repeated here as a numbered question.
+- **Open questions**: every `[NEEDS CLARIFICATION]` marker, repeated here as a numbered question. With none left write
+  `None.` and do not write the marker text itself, not even to say that none is left: the checks count it as open.
 
 ## Before you reply
 Run this final self-check before every reply, and fix what fails before you answer:
 - Categories: each covered or marked settled. Vague words: replaced or turned into a question.
 - AC and NFR: one EARS pattern, checkable, `Verify:` line; every NFR has a threshold.
 - Model calls: each has an NFR with its full budget (category 6).
-- Traceability: every required row is there (`—` is fine), and every id in it exists in the spec.
+- Traceability: every required row is there, and every id in it exists in the spec. Every mandatory requirement has a
+  criterion that would fail without it; `—` stands only in optional, proposal or out-of-scope rows. Otherwise the
+  reply is `needs-input`.
 - `[NEEDS CLARIFICATION]` markers in the body and Open questions match both ways.
 - Inputs and provenance lists the `insights.md` entries and researcher reports you used.
 - Every path, route, table and contract you named exists, or is marked as new.

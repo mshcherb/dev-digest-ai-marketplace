@@ -158,7 +158,7 @@ What you can do: review the diff, and add your own [permission rules](https://co
 
 ## Known limits
 
-- `Status: ready` from `spec-creator` does not mean that every requirement has an acceptance criterion. In the Traceability table of the spec, a user story, edge case or design finding without one shows `—`. `run-plan` checks only that the plan covers the `AC-NN` and `NFR-NN` ids, so look for `—` before you approve.
+- Since 1.1.0, `spec-creator` does not finish a spec while a mandatory requirement has no acceptance criterion: it asks you about that requirement and the spec stays `draft`. This is a rule of the agent, not a check by a script. `run-plan` checks only that no `[NEEDS CLARIFICATION]` marker is open and that the plan covers the `AC-NN` and `NFR-NN` ids. In the Traceability table, `—` is left only for optional, proposed or out-of-scope items.
 - `run-plan` works only with `specs/<YYYY-MM-DD>-<feature>/` in the repository root. `spec-creator` can write to another folder if your project defines one, but `run-plan` does not support that.
 - `run-plan` runs all checks with each evidence pack, so slow test suites make long runs.
 - Without architecture documents in your project, the architecture review returns `no-rules`.
