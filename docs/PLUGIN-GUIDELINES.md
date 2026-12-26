@@ -47,9 +47,9 @@ Field reference: [plugin manifest](https://code.claude.com/docs/en/plugins/manif
 
 ## Agents
 
-- `tools` is the permission boundary. List only the tools the agent needs. Without `tools`, an agent inherits the tools of the main conversation.
+- `tools` is the permission boundary. List only the tools the agent needs. Without `tools`, an agent inherits every tool available to subagents.
 - `permissionMode`, `hooks` and `mcpServers` in a plugin agent are ignored. Do not use them.
-- `tools` cannot limit `Write` or `Edit` to a path. A rule such as "write only in `specs/`" is an instruction, not a restriction. If an agent has such a rule, say so in the plugin README.
+- Do not rely on `tools` to limit `Write` or `Edit` to a path. A rule such as "write only in `specs/`" is an instruction, not a restriction. If an agent has such a rule, say so in the plugin README.
 
 ## Content
 
@@ -67,10 +67,11 @@ Each case is a folder in `evals/` with a `prompt.md` and at least one grader in 
 Write prompts as a user would, without naming the skill.
 
 ```bash
-claude plugin eval plugins/<plugin> --no-publish
+claude plugin eval . --eval-dir plugins/<plugin>/evals --no-publish --case <case-name>
 ```
 
 - By default each case runs 3 times with the plugin and 3 times without it. All of these runs spend plan usage or API bill. `--max-cost-usd <usd>` sets a limit.
+- The target is the repository root: with a plugin folder as the target, the sibling plugins that a case lists in `plugins` do not load.
 - `--no-publish` keeps the report local, in `evals/results/`, which git ignores.
 - `Bash`, `Write`, `Edit`, `WebFetch` and `WebSearch` need `--allow-tools`. A case's `scaffold_script` runs only with `--scaffold`, as you and outside the sandbox: read it first.
 

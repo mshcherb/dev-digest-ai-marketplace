@@ -45,8 +45,10 @@ From the shell, an update is two separate steps:
 
 ```bash
 claude plugin marketplace update dev-digest-ai-marketplace
-claude plugin update sdd-engineering@dev-digest-ai-marketplace
+claude plugin update sdd-engineering@dev-digest-ai-marketplace --scope project
 ```
+
+Use the scope the plugin was installed with (`user`, `project` or `local`).
 
 The first command refreshes only the catalog. The second updates one plugin. Repeat it for each plugin you want to update, then restart Claude Code or run `/reload-plugins`.
 

@@ -43,10 +43,10 @@ Run `/plugin` in that session: the plugins must be listed with no errors. Then t
 If you change the behaviour of a plugin that has an `evals/` folder, run its evals:
 
 ```bash
-claude plugin eval plugins/sdd-engineering --no-publish
+claude plugin eval . --eval-dir plugins/sdd-engineering/evals --scaffold --no-publish --allow-tools Write Edit --case <case-name>
 ```
 
-Evals are real model calls and **spend your plan usage or API bill**. CI does not run them. For a cheap first try, run one case once: add `--case <case-name> --runs 1 --ablation none`. More in the [guidelines](docs/PLUGIN-GUIDELINES.md#evals).
+Evals are real model calls and **spend your plan usage or API bill**. CI does not run them. For a cheap first try, run one case once: add `--runs 1 --ablation none`. The commands for each case are in the [evals README](plugins/sdd-engineering/evals/README.md). More in the [guidelines](docs/PLUGIN-GUIDELINES.md#evals).
 
 ## PR checklist
 
