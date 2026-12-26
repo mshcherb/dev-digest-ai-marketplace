@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
-  "name": "dev-digest-ai-marketplace",
-  "description": "Claude Code plugins for spec-driven development, architecture review, research and TypeScript engineering skills.",
+  "name": "dev-digest-ai-marketplace-stable",
+  "description": "Stable channel of dev-digest-ai-marketplace: every plugin is pinned to a released commit.",
   "owner": {
     "name": "mshcherb",
     "url": "https://github.com/mshcherb"
@@ -9,19 +9,39 @@
   "plugins": [
     {
       "name": "engineering-paved-path",
-      "source": "./plugins/engineering-paved-path"
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mshcherb/dev-digest-ai-marketplace.git",
+        "path": "plugins/engineering-paved-path",
+        "sha": "da16ce61bda3646917ca644637c563554cd4379f"
+      }
     },
     {
       "name": "research-tools",
-      "source": "./plugins/research-tools"
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mshcherb/dev-digest-ai-marketplace.git",
+        "path": "plugins/research-tools",
+        "sha": "da16ce61bda3646917ca644637c563554cd4379f"
+      }
     },
     {
       "name": "architecture-review",
-      "source": "./plugins/architecture-review"
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mshcherb/dev-digest-ai-marketplace.git",
+        "path": "plugins/architecture-review",
+        "sha": "da16ce61bda3646917ca644637c563554cd4379f"
+      }
     },
     {
       "name": "sdd-engineering",
-      "source": "./plugins/sdd-engineering"
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mshcherb/dev-digest-ai-marketplace.git",
+        "path": "plugins/sdd-engineering",
+        "sha": "da16ce61bda3646917ca644637c563554cd4379f"
+      }
     }
   ]
 }

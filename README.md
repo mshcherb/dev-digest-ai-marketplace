@@ -1,4 +1,8 @@
-# dev-digest-ai-marketplace
+# dev-digest-ai-marketplace: stable channel
+
+This branch is the marketplace `dev-digest-ai-marketplace-stable`. Every plugin is pinned to a released commit in
+`.claude-plugin/marketplace.json`; the plugin folders of this branch are not used. Development happens on `main`. How to
+switch channels: [Releases](https://github.com/mshcherb/dev-digest-ai-marketplace/blob/main/docs/RELEASES.md#rollback).
 
 A Claude Code plugin marketplace: a spec-driven development workflow and the plugins it depends on.
 
