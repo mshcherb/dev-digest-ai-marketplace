@@ -1,0 +1,33 @@
+{
+  "name": "sdd-engineering",
+  "version": "1.0.0",
+  "description": "Spec-driven development: agents and skills to specify, plan, implement and verify a feature.",
+  "author": {
+    "name": "mshcherb",
+    "url": "https://github.com/mshcherb"
+  },
+  "homepage": "https://github.com/mshcherb/dev-digest-ai-marketplace/tree/main/plugins/sdd-engineering",
+  "repository": "https://github.com/mshcherb/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "skills",
+    "spec-driven-development",
+    "planning",
+    "verification"
+  ],
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "research-tools",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "architecture-review",
+      "version": "^1.0.0"
+    }
+  ]
+}

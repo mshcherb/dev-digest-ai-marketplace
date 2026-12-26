@@ -1,0 +1,11 @@
+node_modules/
+site/public/index.json
+site/public/releases.json
+site/public/stats.json
+site/public/bodies/
+site/dist/
+plugins/*/evals/results/
+.claude/settings.local.json
+.env*
+*.log
+.DS_Store

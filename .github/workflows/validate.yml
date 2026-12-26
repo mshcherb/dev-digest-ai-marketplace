@@ -1,0 +1,42 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code@2.1.302
+
+      - name: Validate marketplace
+        run: claude plugin validate .
+
+      - name: Validate plugins
+        run: |
+          set -e
+          for dir in plugins/*/; do
+            echo "== $dir"
+            claude plugin validate "$dir"
+          done
+
+      - name: Check repository rules
+        run: node scripts/check-repo.mjs
+
+      # Quoted globs: Node expands them. The first always matches, so the step
+      # passes while plugins/ has no tests.
+      - name: Unit tests
+        run: node --test "scripts/*.test.mjs" "plugins/**/*.test.mjs"
