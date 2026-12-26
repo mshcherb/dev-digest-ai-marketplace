@@ -6,4 +6,4 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ### Added
 
-- Agent `research-tools:researcher`.
+- Agent `research-tools:researcher`: read-only research in the repository and in external sources, with clarification rounds and an evidence-based report.
