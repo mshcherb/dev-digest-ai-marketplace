@@ -10,41 +10,41 @@ import {
 } from './checks.mjs';
 import { commitGroups, coverage, fixDecision, fixesProblems, parseFixes, planSteps, slugOf, specIds } from './lib.mjs';
 
-const SPEC = `# Spec: PR brief
+const SPEC = `# Spec: orders export
 Spec ID: SPEC-01
 Status: approved
 Date: 2026-12-07
 
 ## Acceptance criteria (EARS)
-- **AC-01**: WHEN the user opens a PR, the system shall show the brief.
-  Verify: e2e — brief visible
-- AC-02: IF the model call fails, THEN the system shall show the deterministic skeleton.
+- **AC-01**: WHEN the user opens an order list, the system shall show the export.
+  Verify: e2e — export visible
+- AC-02: IF the export fails, THEN the system shall show the plain table.
 ### AC-03 — removed — merged into AC-02
-- AC-04. WHERE caching is on, the system shall reuse the brief.
+- AC-04. WHERE caching is on, the system shall reuse the export.
 
 ## Non-functional requirements
-| NFR-01 | The system shall send at most 8 000 input tokens per brief. | Verify: unit |
+| NFR-01 | The system shall send at most 8 000 rows per export. | Verify: unit |
 
 ## Traceability
 | US-1 | AC-01, AC-07 | e2e |
 `;
 
-const PLAN = `## Development Plan: PR brief
+const PLAN = `## Development Plan: orders export
 Status: ready
-Spec: specs/2026-12-07-pr-brief/spec.md (SPEC-01)
+Spec: specs/2026-12-07-orders-export/spec.md (SPEC-01)
 ### Steps
-1. Add the brief route
+1. Add the export route
    covers: AC-01, NFR-01
-   files: server/src/modules/brief/http/routes.ts (new)
-2. Skeleton fallback
+   files: packages/api/src/orders/routes.ts (new)
+2. Table fallback
    covers: AC-02
 3. Cache
    covers: AC-04
 ### Traceability
 | AC-ID | Steps | Test or check |
 |---|---|---|
-| AC-01 | 1 | brief.it.test.ts |
-| AC-02 | 2 | brief.test.ts |
+| AC-01 | 1 | export.it.test.ts |
+| AC-02 | 2 | export.test.ts |
 | AC-04 | 3 | cache.test.ts |
 | NFR-01 | 1 | budget.test.ts |
 ### Execution mode (ask the user before implementation)
@@ -52,8 +52,8 @@ Recommended: single agent
 ### Commit plan
 | group | steps | package | commit message (with AC-IDs) | may run beside |
 |---|---|---|---|---|
-| G1 | 1, 2 | server | feat(pr-brief): route (AC-01, AC-02) | none |
-| G2 | 3 | client | feat(pr-brief): cache (AC-04) | G1 |
+| G1 | 1, 2 | packages/api | feat(orders-export): route (AC-01, AC-02) | none |
+| G2 | 3 | packages/web | feat(orders-export): cache (AC-04) | G1 |
 `;
 
 describe('spec and plan parsing', () => {
@@ -65,13 +65,13 @@ describe('spec and plan parsing', () => {
   });
   test('commitGroups reads the commit plan', () => {
     assert.deepEqual(commitGroups(PLAN).map((g) => [g.group, g.steps, g.package, g.beside]), [
-      ['G1', [1, 2], 'server', []], ['G2', [3], 'client', ['G1']],
+      ['G1', [1, 2], 'packages/api', []], ['G2', [3], 'packages/web', ['G1']],
     ]);
   });
   test('slugOf', () => {
-    assert.equal(slugOf('specs/2026-12-07-pr-brief/plan.md'), '2026-12-07-pr-brief');
-    assert.equal(slugOf('/abs/repo/specs/2026-12-07-pr-brief'), '2026-12-07-pr-brief');
-    assert.equal(slugOf('server/specs/blast-radius.md'), null);
+    assert.equal(slugOf('specs/2026-12-07-orders-export/plan.md'), '2026-12-07-orders-export');
+    assert.equal(slugOf('/abs/repo/specs/2026-12-07-orders-export'), '2026-12-07-orders-export');
+    assert.equal(slugOf('packages/api/specs/csv-export.md'), null);
   });
 });
 
@@ -266,8 +266,8 @@ describe('CLI', () => {
     writeFileSync(join(repo, path), text);
   };
   put('package.json', pkg({ test: PLACEHOLDER }));
-  put('specs/2026-12-07-pr-brief/spec.md', SPEC);
-  put('specs/2026-12-07-pr-brief/plan.md', PLAN);
+  put('specs/2026-12-07-orders-export/spec.md', SPEC);
+  put('specs/2026-12-07-orders-export/plan.md', PLAN);
   git('add', '.');
   git('commit', '-qm', 'init');
 
@@ -277,7 +277,7 @@ describe('CLI', () => {
   });
   test('init, stage, state and commit keep a run state', () => {
     assert.equal(run('init', 'bad slug').code, 2);
-    const init = run('init', '2026-12-07-pr-brief', '--mode', 'single');
+    const init = run('init', '2026-12-07-orders-export', '--mode', 'single');
     assert.equal(init.code, 0, init.stderr);
     const plugin = JSON.parse(readFileSync(new URL('../../../.claude-plugin/plugin.json', import.meta.url), 'utf8'));
     assert.deepEqual(init.json.plugin, { name: plugin.name, version: plugin.version });
@@ -285,43 +285,43 @@ describe('CLI', () => {
     assert.equal(init.json.limits.maxFixRounds, 3);
     assert.equal(init.json.limits.withTests, false, 'test-writer is opt-in');
     assert.equal(init.json.limits.verifyEarly, false, 'the early verifier pass is opt-in');
-    assert.equal(run('stage', '2026-12-07-pr-brief', 'spec').json.stage, 'spec');
-    assert.equal(run('state', '2026-12-07-pr-brief', 'specId="SPEC-01"', 'round=2').json.round, 2);
-    const c = run('commit', '2026-12-07-pr-brief', 'plan', 'HEAD');
+    assert.equal(run('stage', '2026-12-07-orders-export', 'spec').json.stage, 'spec');
+    assert.equal(run('state', '2026-12-07-orders-export', 'specId="SPEC-01"', 'round=2').json.round, 2);
+    const c = run('commit', '2026-12-07-orders-export', 'plan', 'HEAD');
     assert.equal(c.json.commits[0].subject, 'init');
     assert.equal(c.json.planCommit.length, 40);
   });
   test('preflight on a clean feature branch with a spec', () => {
-    const r = run('preflight', 'specs/2026-12-07-pr-brief/spec.md');
+    const r = run('preflight', 'specs/2026-12-07-orders-export/spec.md');
     assert.equal(r.json.branch, 'feat/x');
     assert.equal(r.json.spec.status, 'approved');
     assert.deepEqual(r.json.problems, [], 'the run folder does not make the tree dirty');
     assert.equal(r.code, 0);
   });
   test('coverage exits 0 for a complete plan', () => {
-    assert.equal(run('coverage', 'specs/2026-12-07-pr-brief/spec.md', 'specs/2026-12-07-pr-brief/plan.md').code, 0);
+    assert.equal(run('coverage', 'specs/2026-12-07-orders-export/spec.md', 'specs/2026-12-07-orders-export/plan.md').code, 0);
   });
   test('fixes starts and ends a round', () => {
-    put('.claude/agent-runs/2026-12-07-pr-brief/fixes.md', fixes([row('ARCH-1', 'fix'), row('ARCH-2', 'fix')]));
-    assert.equal(run('fixes', '2026-12-07-pr-brief', '--start-round').json.action, 'fix');
-    put('.claude/agent-runs/2026-12-07-pr-brief/fixes.md', fixes([row('ARCH-1', 'closed'), row('ARCH-2', 'fix')]));
-    const end = run('fixes', '2026-12-07-pr-brief', '--end-round');
+    put('.claude/agent-runs/2026-12-07-orders-export/fixes.md', fixes([row('ARCH-1', 'fix'), row('ARCH-2', 'fix')]));
+    assert.equal(run('fixes', '2026-12-07-orders-export', '--start-round').json.action, 'fix');
+    put('.claude/agent-runs/2026-12-07-orders-export/fixes.md', fixes([row('ARCH-1', 'closed'), row('ARCH-2', 'fix')]));
+    const end = run('fixes', '2026-12-07-orders-export', '--end-round');
     assert.equal(end.json.action, 'fix');
-    const state = JSON.parse(readFileSync(join(repo, '.claude/agent-runs/2026-12-07-pr-brief/state.json'), 'utf8'));
+    const state = JSON.parse(readFileSync(join(repo, '.claude/agent-runs/2026-12-07-orders-export/state.json'), 'utf8'));
     assert.deepEqual(state.fixRounds[0].closed, ['ARCH-1']);
   });
   test('no test command: detect-checks and checks exit 2 with an explicit error and write no evidence', () => {
-    for (const args of [['detect-checks', '2026-12-07-pr-brief'], ['checks', '2026-12-07-pr-brief', 'baseline'], ['checks', '2026-12-07-pr-brief', 'evidence']]) {
+    for (const args of [['detect-checks', '2026-12-07-orders-export'], ['checks', '2026-12-07-orders-export', 'baseline'], ['checks', '2026-12-07-orders-export', 'evidence']]) {
       const r = run(...args);
       assert.equal(r.code, 2, args.join(' '));
       assert.equal(r.json.error, 'no-test-command');
       assert.ok(r.json.searched.some((s) => s.file === 'package.json' && /placeholder/.test(s.result)));
       assert.match(r.json.howTo, /--check/);
     }
-    assert.ok(!existsSync(join(repo, '.claude/agent-runs/2026-12-07-pr-brief/evidence-1')));
+    assert.ok(!existsSync(join(repo, '.claude/agent-runs/2026-12-07-orders-export/evidence-1')));
   });
   test('an explicit check is stored in the state and reused by later stages', () => {
-    const slug = '2026-12-07-pr-brief';
+    const slug = '2026-12-07-orders-export';
     assert.equal(run('detect-checks', slug, '--check', 'test=node --version').code, 0);
     assert.deepEqual(run('state', slug).json.checks, [{ name: 'test', cwd: '.', cmd: 'node --version' }]);
     const r = run('checks', slug, 'evidence', '--base', 'HEAD');
@@ -329,12 +329,12 @@ describe('CLI', () => {
     assert.equal(r.json.verdict, 'pass');
     assert.deepEqual(r.json.results.map((x) => [x.name, x.exit]), [['test', 0]]);
     const evidence = readFileSync(join(repo, r.json.dir, 'evidence.md'), 'utf8');
-    assert.match(evidence, /# Evidence pack: 2026-12-07-pr-brief/);
+    assert.match(evidence, /# Evidence pack: 2026-12-07-orders-export/);
     assert.equal(r.json.delta.length, 40, 'a started fix round gives the delta base');
     assert.match(evidence, /delta base \(start of the last fix round\)/);
   });
   test('a missing tool is a failure: reported before the run, and never a pass', () => {
-    const slug = '2026-12-07-pr-brief';
+    const slug = '2026-12-07-orders-export';
     const before = run('detect-checks', slug, '--check', 'test=no-such-tool-xyz run');
     assert.equal(before.code, 1);
     assert.match(before.json.problems[0], /no-such-tool-xyz not found/);
@@ -344,6 +344,6 @@ describe('CLI', () => {
     assert.equal(r.json.results[0].reason, 'command not found');
   });
   test('an unknown base commit is an error, not an empty diff', () => {
-    assert.equal(run('checks', '2026-12-07-pr-brief', 'evidence', '--base', 'nope').code, 2);
+    assert.equal(run('checks', '2026-12-07-orders-export', 'evidence', '--base', 'nope').code, 2);
   });
 });
