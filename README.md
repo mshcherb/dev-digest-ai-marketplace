@@ -4,7 +4,7 @@ A Claude Code plugin marketplace: a spec-driven development workflow and the plu
 
 **Catalog:** <https://mshcherb.github.io/dev-digest-ai-marketplace/>
 
-**Status:** 1.0.0. Each plugin has its own release tag, `<plugin>--v<version>`.
+**Status:** `sdd-engineering` 1.1.0, the other plugins 1.0.0. Each plugin has its own release tag, `<plugin>--v<version>`.
 
 ## Plugins
 
